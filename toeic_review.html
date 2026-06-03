@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>多益複習本</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: -apple-system, 'Helvetica Neue', sans-serif; background: #F5F4F0; color: #1a1a1a; min-height: 100vh; }
+
+.header { background: #fff; border-bottom: 1px solid #E8E6E0; padding: 14px 16px 10px; position: sticky; top: 0; z-index: 10; }
+.header h1 { font-size: 17px; font-weight: 600; letter-spacing: -0.3px; }
+.header-sub { font-size: 12px; color: #888; margin-top: 3px; }
+
+.tabs { display: flex; background: #fff; border-bottom: 1px solid #E8E6E0; }
+.tab { flex: 1; padding: 10px 2px 9px; font-size: 12px; text-align: center; cursor: pointer; border: none; background: none; color: #888; border-bottom: 2px solid transparent; transition: all 0.15s; font-family: inherit; }
+.tab.active { color: #1a1a1a; border-bottom: 2px solid #1a1a1a; font-weight: 600; }
+
+.content { padding: 14px 12px 32px; max-width: 480px; margin: 0 auto; }
+
+.stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 16px; }
+.stat-card { background: #fff; border: 1px solid #E8E6E0; border-radius: 12px; padding: 14px 12px; text-align: center; }
+.stat-num { font-size: 28px; font-weight: 700; color: #1a1a1a; letter-spacing: -1px; }
+.stat-label { font-size: 11px; color: #888; margin-top: 3px; }
+
+.section-title { font-size: 11px; font-weight: 600; color: #888; margin: 18px 0 8px; letter-spacing: 0.08em; text-transform: uppercase; }
+
+.vocab-card { background: #fff; border: 1px solid #E8E6E0; border-radius: 14px; padding: 14px 14px 12px; margin-bottom: 8px; }
+.vocab-word { font-size: 20px; font-weight: 700; letter-spacing: -0.5px; }
+.vocab-pos { font-size: 11px; color: #999; font-style: italic; margin-top: 1px; margin-bottom: 7px; }
+.vocab-zh { font-size: 15px; color: #1a1a1a; font-weight: 500; }
+.vocab-note { font-size: 13px; color: #666; margin-top: 5px; line-height: 1.55; }
+.tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 9px; }
+.tag { font-size: 11px; font-weight: 500; padding: 3px 9px; border-radius: 99px; }
+.tag-vocab { background: #EDF7F0; color: #2A7A4B; }
+.tag-grammar { background: #EEEEFF; color: #4444BB; }
+.tag-wrong { background: #FEF0EE; color: #C0391A; }
+.tag-ok { background: #F0F0F0; color: #555; }
+.tag-distractor { background: #FFF8E6; color: #8a6000; }
+
+.concept-card { background: #fff; border: 1px solid #E8E6E0; border-radius: 14px; padding: 14px; margin-bottom: 8px; }
+.concept-title { font-size: 15px; font-weight: 600; margin-bottom: 7px; }
+.concept-body { font-size: 13px; color: #444; line-height: 1.65; }
+.concept-ex { background: #F7F6F2; border-radius: 9px; padding: 10px 12px; margin-top: 9px; font-size: 13px; line-height: 1.6; color: #333; }
+.concept-ex b { color: #1a1a1a; }
+
+.mistake-card { background: #fff; border: 1px solid #E8E6E0; border-radius: 14px; padding: 14px; margin-bottom: 10px; }
+.mistake-num { font-size: 11px; color: #999; margin-bottom: 4px; }
+.mistake-q { font-size: 14px; line-height: 1.6; color: #1a1a1a; margin-bottom: 11px; }
+.opts { display: flex; flex-direction: column; gap: 6px; margin-bottom: 11px; }
+.opt { font-size: 13px; padding: 8px 11px; border-radius: 9px; border: 1px solid #E8E6E0; color: #444; display: flex; gap: 8px; align-items: flex-start; }
+.opt-label { font-weight: 600; min-width: 16px; }
+.opt.correct { background: #EDF7F0; border-color: #2A7A4B; color: #1a4a2e; }
+.opt.chosen-wrong { background: #FEF0EE; border-color: #C0391A; color: #7a1a0a; }
+.badge { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 99px; margin-bottom: 9px; }
+.badge-wrong { background: #FEF0EE; color: #C0391A; }
+.badge-ok { background: #EDF7F0; color: #2A7A4B; }
+.mistake-note { font-size: 13px; color: #555; line-height: 1.65; padding-top: 10px; border-top: 1px solid #F0EEE8; }
+.mistake-note strong { color: #1a1a1a; font-weight: 600; }
+
+.filter-bar { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+.filter-btn { font-size: 12px; padding: 5px 12px; border-radius: 99px; border: 1px solid #E8E6E0; background: #fff; color: #666; cursor: pointer; font-family: inherit; }
+.filter-btn.active { background: #1a1a1a; color: #fff; border-color: #1a1a1a; }
+
+.batch-label { font-size: 10px; font-weight: 600; padding: 2px 7px; border-radius: 99px; margin-left: 6px; vertical-align: middle; }
+.batch-1 { background: #E6F1FB; color: #0C447C; }
+.batch-2 { background: #EDF7F0; color: #2A7A4B; }
+
+.hidden { display: none; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>📘 多益複習本</h1>
+  <div class="header-sub">共 60 單字・9 觀念・18 錯題 ｜ 第2批已更新</div>
+</div>
+
+<div class="tabs">
+  <button class="tab active" onclick="go('overview',this)">總覽</button>
+  <button class="tab" onclick="go('vocab',this)">單字</button>
+  <button class="tab" onclick="go('grammar',this)">文法</button>
+  <button class="tab" onclick="go('mistakes',this)">錯題</button>
+</div>
+
+<div class="content">
+
+<!-- ===== OVERVIEW ===== -->
+<div id="overview">
+  <div class="stats">
+    <div class="stat-card"><div class="stat-num">60</div><div class="stat-label">單字</div></div>
+    <div class="stat-card"><div class="stat-num">9</div><div class="stat-label">文法觀念</div></div>
+    <div class="stat-card"><div class="stat-num">18</div><div class="stat-label">錯題</div></div>
+    <div class="stat-card"><div class="stat-num">9</div><div class="stat-label">答對題</div></div>
+  </div>
+
+  <div class="section-title">本批新錯誤觀念</div>
+  <div class="concept-card">
+    <div class="concept-title">情態助動詞 → 後接動詞原形</div>
+    <div class="concept-body">may / will / can / should 等情態助動詞後，必須接動詞原形，不接三單 -s。</div>
+    <div class="concept-ex">✅ may <b>face</b> penalties<br>❌ may <b>faces</b> penalties ✗</div>
+  </div>
+  <div class="concept-card">
+    <div class="concept-title">所有格代名詞 her vs. hers</div>
+    <div class="concept-body">her + 名詞（所有格形容詞），hers 單獨使用（所有代名詞）。空格後有名詞 turn，選 her。</div>
+    <div class="concept-ex">✅ <b>her</b> turn to host（後有名詞）<br>✅ The book is <b>hers</b>.（後無名詞）</div>
+  </div>
+  <div class="concept-card">
+    <div class="concept-title">連接副詞 Nonetheless / Therefore / Similarly</div>
+    <div class="concept-body">前後語意轉折→ Nonetheless（儘管如此）；因果關係 → Therefore（因此）；相似補充 → Similarly（同樣地）。</div>
+    <div class="concept-ex">appreciate opportunities... <b>Nonetheless</b>, decided to move on.<br>（前正面、後轉折，選 Nonetheless）</div>
+  </div>
+
+  <div class="section-title">第1批高頻錯誤回顧</div>
+  <div class="concept-card">
+    <div class="concept-title">介系詞後必接名詞／動名詞</div>
+    <div class="concept-body">for / in / of 後只能接名詞或 Ving，不能接副詞或動詞原形。</div>
+    <div class="concept-ex">✅ responsible <b>for depositing</b>　❌ for deposit ✗<br>✅ pride <b>in creating</b>　❌ in creatively ✗</div>
+  </div>
+</div>
+
+<!-- ===== VOCAB ===== -->
+<div id="vocab" class="hidden">
+  <div class="filter-bar">
+    <button class="filter-btn active" onclick="filterVocab('all',this)">全部</button>
+    <button class="filter-btn" onclick="filterVocab('answer',this)">題目答案</button>
+    <button class="filter-btn" onclick="filterVocab('distractor',this)">干擾選項</button>
+    <button class="filter-btn" onclick="filterVocab('b1',this)">第1批</button>
+    <button class="filter-btn" onclick="filterVocab('b2',this)">第2批</button>
+  </div>
+  <div class="section-title" id="vocab-count">全部 60 個單字</div>
+  <div id="vocab-list">
+
+<!-- ======= 第2批：題目答案 ======= -->
+<div class="vocab-card" data-type="answer" data-batch="b2">
+  <div class="vocab-word">may face <span class="batch-label batch-2">第2批</span></div>
+  <div class="vocab-pos">情態助動詞 + 動詞原形</div>
+  <div class="vocab-zh">可能面臨</div>
+  <div class="vocab-note">情態助動詞後接原形動詞，不加 -s。may face penalties（可能面臨處罰）。</div>
+  <div class="tags"><span class="tag tag-wrong">錯題答案</span></div>
+</div>
+
+<div class="vocab-card" data-type="answer" data-batch="b2">
+  <div class="vocab-word">participants <span class="batch-label batch-2">第2批</span></div>
+  <div class="vocab-pos">n. 複數</div>
+  <div class="vocab-zh">參與者</div>
+  <div class="vocab-note">looking for research participants（尋找研究參與者），空格為名詞位置。participate（動詞）→ participant（人物名詞）→ participants（複數）。</div>
+  <div class="tags"><span class="tag tag-wrong">錯題答案</span></div>
+</div>
+
+<div class="vocab-card" data-type="answer" data-batch="b2">
+  <div class="vocab-word">among <span class="batch-label batch-2">第2批</span></div>
+  <div class="vocab-pos">prep.</div>
+  <div class="vocab-zh">在……之間（三者以上）</div>
+  <div class="vocab-note">met with mixed reactions among city residents（引起市民正反不一的迴響）。among 用於三者或群體之間。</div>
+  <div class="tags"><span class="tag tag-ok">答對</span></div>
+</div>
+
+<div class="vocab-card" data-type="answer" data-batch="b2">
+  <div class="vocab-word">separately <span class="batch-label batch-2">第2批</span></div>
+  <div class="vocab-pos">adv.</div>
+  <div class="vocab-zh">分別地、各自地</div>
+  <div class="vocab-note">prepared and submitted separately（分別製作提交）。誤選 verbally（口頭地），語意與財務報表提交不合。</div>
+  <div class="tags"><span class="tag tag-wrong">錯題答案</span></div>
+</div>
+
+<div class="vocab-card" data-type="answer" data-batch="b2">
+  <div class="vocab-word">market <span class="batch-label batch-2">第2批</span></div>
+  <div class="vocab-pos">v. 動詞原形</div>
+  <div class="vocab-zh">販售、行銷</div>
+  <div class="vocab-note">decided <b>to market</b>（不定詞後接原形動詞）。market 既是名詞也是動詞，本題作動詞用。</div>
+  <div class="tags"><span class="tag tag-ok">答對</span></div>
+</div>
+
+<div class="vocab-card" data-type="answer" data-batch="b2">
+  <div class="vocab-word">except <span class="batch-label batch-2">第2批</span></div>
+  <div class="vocab-pos">prep.</div>
+  <div class="vocab-zh">除了……之外</div>
+  <div class="vocab-note">except for clearance items（除了清倉品之外）。誤選 instead（而不是），instead 是副詞不接名詞。</div>
+  <div class="tags"><span class="tag tag-wrong">錯題答案</span></div>
+</div>
+
+<div class="vocab-card" data-type="answer" data-batch="b2">
+  <div class="vocab-word">unless <span class="batch-label batch-2">第2批</span></div>
+  <div class="vocab-pos">conj.</div>
+  <div class="vocab-zh">除非</div>
+  <div class="vocab-note">won't approve paid sick leave <b>unless</b> a doctor's note is provided（除非提供醫生證明）。表示「若沒有……條件，則不……」。</div>
+  <div class="tags"><span class="tag tag-wrong">錯題答案</span></div>
+</div>
+
+<div class="vocab-card" data-type="answer" data-batch="b2">
+  <div class="vocab-word">steep <span class="batch-label batch-2">第2批</span></div>
+  <div class="vocab-pos">adj.</div>
+  <div class="vocab-zh">急遽的、陡峭的</div>
+  <div class="vocab-note">steep decline in stock prices（股價急遽下跌）。用於形容急速變化，誤選 joint（聯合的）語意不符。</div>
+  <div class="tags"><span class="tag tag-ok">答對</span></div>
+</div>
+
+<div class="vocab-card" data-type="answer" data-batch="b2">
+  <div class="vocab-word">upgrade <span class="batch-label batch-2">第2批</span></div>
+  <div class="vocab-pos">n. 單數</div>
+  <div class="vocab-zh">升等</div>
+  <div class="vocab-note">a free room upgrade（免費升等客房）。此題考名詞單複數，a free room + 單數名詞。誤選 upgrading（動名詞）。</div>
+  <div class="tags"><span class="tag tag-wrong">錯題答案</span></div>
+</div>
+
+<div class="vocab-card" data-type="answer" data-batch="b2">
+  <div class="vocab-word">Nonetheless <span class="batch-label batch-2">第2批</span></div>
+  <div class="vocab-pos">adv. 連接副詞</div>
+  <div class="vocab-zh">儘管如此、然而</div>
+  <div class="vocab-note">前提到欣賞工作機會，後轉折「決定離開」，用 Nonetheless 表轉折。誤選 Therefore（因此），屬因果邏輯，不符語境。</div>
+  <div class="tags"><span class="tag tag-wrong">錯題答案</span></div>
+</div>
+
+<div class="vocab-card" data-type="answer" data-batch="b2">
+  <div class="vocab-word">reliability <span class="batch-label batch-2">第2批</span></div>
+  <div class="vocab-pos">n.</div>
+  <div class="vocab-zh">可靠性、信賴性</div>
+  <div class="vocab-note">guarantee the reliability of our product（保證產品可靠性）。reliable（形）→ reliability（名）。</div>
+  <div class="tags"><span class="tag tag-wrong">錯題答案</span></div>
+</div>
+
+<div class="vocab-card" data-type="answer" data-batch="b2">
+  <div class="vocab-word">accurately <span class="batch-label batch-2">第2批</span></div>
+  <div class="vocab-pos">adv.</div>
+  <div class="vocab-zh">準確地</div>
+  <div class="vocab-note">accurately predict（準確預測）。accurate（形）→ accurately（副）。</div>
+  <div class="tags"><span class="tag tag-ok">答對</span></div>
+</div>
+
+<div class="vocab-card" data-type="answer" data-batch="b2">
+  <div class="vocab-word">managerial <span class="batch-label batch-2">第2批</span></div>
+  <div class="vocab-pos">adj.</div>
+  <div class="vocab-zh">管理的、經理的</div>
+  <div class="vocab-note">promoted to a managerial role（升任管理職）。manager（名）→ managerial（形）。</div>
+  <div class="tags"><span class="tag tag-ok">答對</span></div>
+</div>
+
+<div class="vocab-card" data-type="answer" data-batch="b2">
+  <div class="vocab-word">liable <span class="batch-label batch-2">第2批</span></div>
+  <div class="vocab-pos">adj.</div>
+  <div class="vocab-zh">負（法律）責任的</div>
+  <div class="vocab-note">not liable for any damages（對任何損失不負責任）。法律文件高頻詞，搭配 be liable for。誤選 viable（可行的）語意不符。</div>
+  <div class="tags"><span class="tag tag-wrong">錯題答案</span></div>
+</div>
+
+<div class="vocab-card" data-type="answer" data-batch="b2">
+  <div class="vocab-word">markedly <span class="batch-label batch-2">第2批</span></div>
+  <div class="vocab-pos">adv.</div>
+  <div class="vocab-zh">明顯地、顯著地</div>
+  <div class="vocab-note">markedly increased（明顯提升）。marked（形）→ markedly（副）。誤選 repeatedly（反覆地）語意不符。</div>
+  <div class="tags"><span class="tag tag-wrong">錯題答案</span></div>
+</div>
+
+<div class="vocab-card" data-type="answer" data-batch="b2">
+  <div class="vocab-word">her <span class="batch-label batch-2">第2批</span></div>
+  <div class="vocab-pos">所有格形容詞</div>
+  <div class="vocab-zh">她的（her + 名詞）</div>
+  <div class="vocab-note">her turn to host（她負責主持的那次輪到），後面有名詞 turn，選所有格 her 而非 hers。</div>
+  <div class="tags"><span class="tag tag-wrong">錯題答案</span></div>
+</div>
+
+<!-- 第2批：干擾選項 -->
+<div class="vocab-card" data-type="distractor" data-batch="b2">
+  <div class="vocab-word">faces <span class="batch-label batch-2">第2批</span></div>
+  <div class="vocab-pos">v. 三單</div>
+  <div class="vocab-zh">面臨（動詞三單）</div>
+  <div class="vocab-note">情態助動詞後不加 -s，may faces 是錯誤用法。</div>
+  <div class="tags"><span class="tag tag-distractor">干擾選項</span></div>
+</div>
+
+<div class="vocab-card" data-type="distractor" data-batch="b2">
+  <div class="vocab-word">verbally <span class="batch-label batch-2">第2批</span></div>
+  <div class="vocab-pos">adv.</div>
+  <div class="vocab-zh">口頭地</div>
+  <div class="vocab-note">verbal（口頭的）→ verbally。財務報表需「分別」提交，口頭語意不符。</div>
+  <div class="tags"><span class="tag tag-distractor">干擾選項</span></div>
+</div>
+
+<div class="vocab-card" data-type="distractor" data-batch="b2">
+  <div class="vocab-word">commonly <span class="batch-label batch-2">第2批</span></div>
+  <div class="vocab-pos">adv.</div>
+  <div class="vocab-zh">一般地、普遍地</div>
+  <div class="vocab-note">commonly used（普遍使用），語意上財務報表「分別」提交更符合邏輯。</div>
+  <div class="tags"><span class="tag tag-distractor">干擾選項</span></div>
+</div>
+
+<div class="vocab-card" data-type="distractor" data-batch="b2">
+  <div class="vocab-word">randomly <span class="batch-label batch-2">第2批</span></div>
+  <div class="vocab-pos">adv.</div>
+  <div class="vocab-zh">隨機地</div>
+  <div class="vocab-note">random（隨機的）→ randomly。財務報表需分別提交，隨機語意明顯不符。</div>
+  <div class="tags"><span class="tag tag-distractor">干擾選項</span></div>
+</div>
+
+<div class="vocab-card" data-type="distractor" data-batch="b2">
+  <div class="vocab-word">instead <span class="batch-label batch-2">第2批</span></div>
+  <div class="vocab-pos">adv.</div>
+  <div class="vocab-zh">而不是、作為替代</div>
+  <div class="vocab-note">instead 是副詞，後面不能直接接名詞。instead of + 名詞才正確。</div>
+  <div class="tags"><span class="tag tag-distractor">干擾選項</span></div>
+</div>
+
+<div class="vocab-card" data-type="distractor" data-batch="b2">
+  <div class="vocab-word">without <span class="batch-label batch-2">第2批</span></div>
+  <div class="vocab-pos">prep.</div>
+  <div class="vocab-zh">沒有</div>
+  <div class="vocab-note">without clearance items 語意不通（沒有清倉品？），應選 except for（除了……之外）。</div>
+  <div class="tags"><span class="tag tag-distractor">干擾選項</span></div>
+</div>
+
+<div class="vocab-card" data-type="distractor" data-batch="b2">
+  <div class="vocab-word">rather <span class="batch-label batch-2">第2批</span></div>
+  <div class="vocab-pos">adv.</div>
+  <div class="vocab-zh">寧可、相當</div>
+  <div class="vocab-note">rather than（而非）後接名詞或動名詞，本題空格位置不符此結構。</div>
+  <div class="tags"><span class="tag tag-distractor">干擾選項</span></div>
+</div>
+
+<div class="vocab-card" data-type="distractor" data-batch="b2">
+  <div class="vocab-word">further <span class="batch-label batch-2">第2批</span></div>
+  <div class="vocab-pos">adv. / adj.</div>
+  <div class="vocab-zh">更遠地、此外、進一步的</div>
+  <div class="vocab-note">further notice（進一步通知）、further discussion（進一步討論）。本題需要表「條件」的連接詞，further 不符。</div>
+  <div class="tags"><span class="tag tag-distractor">干擾選項</span></div>
+</div>
+
+<div class="vocab-card" data-type="distractor" data-batch="b2">
+  <div class="vocab-word">besides <span class="batch-label batch-2">第2批</span></div>
+  <div class="vocab-pos">prep. / adv.</div>
+  <div class="vocab-zh">此外、除此之外</div>
+  <div class="vocab-note">besides（除此之外，補充）≠ unless（除非，條件）。語意完全不同，注意區分。</div>
+  <div class="tags"><span class="tag tag-distractor">干擾選項</span></div>
+</div>
+
+<div class="vocab-card" data-type="distractor" data-batch="b2">
+  <div class="vocab-word">joint <span class="batch-label batch-2">第2批</span></div>
+  <div class="vocab-pos">adj.</div>
+  <div class="vocab-zh">聯合的、共同的</div>
+  <div class="vocab-note">joint venture（合資企業）、joint account（聯名帳戶）。股價下跌搭配 steep（急遽），joint 語意不符。</div>
+  <div class="tags"><span class="tag tag-distractor">干擾選項</span></div>
+</div>
+
+<div class="vocab-card" data-type="distractor" data-batch="b2">
+  <div class="vocab-word">Similarly <span class="batch-label batch-2">第2批</span></div>
+  <div class="vocab-pos">adv. 連接副詞</div>
+  <div class="vocab-zh">同樣地</div>
+  <div class="vocab-note">用於補充相似觀點，前後語意應相似。本題前後為轉折關係，應選 Nonetheless。</div>
+  <div class="tags"><span class="tag tag-distractor">干擾選項</span></div>
+</div>
+
+<div class="vocab-card" data-type="distractor" data-batch="b2">
+  <div class="vocab-word">Therefore <span class="batch-label batch-2">第2批</span></div>
+  <div class="vocab-pos">adv. 連接副詞</div>
+  <div class="vocab-zh">因此</div>
+  <div class="vocab-note">表因果關係。本題前後是轉折（欣賞工作→決定離開），應選 Nonetheless，而非因果的 Therefore。</div>
+  <div class="tags"><span class="tag tag-distractor">干擾選項</span></div>
+</div>
+
+<div class="vocab-card" data-type="distractor" data-batch="b2">
+  <div class="vocab-word">expense <span class="batch-label batch-2">第2批</span></div>
+  <div class="vocab-pos">n.</div>
+  <div class="vocab-zh">費用、開銷</div>
+  <div class="vocab-note">business expense（業務費用）。guarantee the expense of our product 語意不通，保證的是「可靠性」。</div>
+  <div class="tags"><span class="tag tag-distractor">干擾選項</span></div>
+</div>
+
+<div class="vocab-card" data-type="distractor" data-batch="b2">
+  <div class="vocab-word">reputation <span class="batch-label batch-2">第2批</span></div>
+  <div class="vocab-pos">n.</div>
+  <div class="vocab-zh">名譽、聲譽</div>
+  <div class="vocab-note">a good reputation（好聲譽）。雖語意接近但保固文件通常保證的是 reliability（可靠性），非 reputation。</div>
+  <div class="tags"><span class="tag tag-distractor">干擾選項</span></div>
+</div>
+
+<div class="vocab-card" data-type="distractor" data-batch="b2">
+  <div class="vocab-word">obediently <span class="batch-label batch-2">第2批</span></div>
+  <div class="vocab-pos">adv.</div>
+  <div class="vocab-zh">順從地</div>
+  <div class="vocab-note">obedient（順從的）→ obediently。預測地震需「準確地」，順從語意不符。</div>
+  <div class="tags"><span class="tag tag-distractor">干擾選項</span></div>
+</div>
+
+<div class="vocab-card" data-type="distractor" data-batch="b2">
+  <div class="vocab-word">seldomly <span class="batch-label batch-2">第2批</span></div>
+  <div class="vocab-pos">adv.</div>
+  <div class="vocab-zh">很少地</div>
+  <div class="vocab-note">注意：seldom 本身已是副詞，seldomly 為罕見用法。語意上「很少地預測」與「無法準確地預測」不同。</div>
+  <div class="tags"><span class="tag tag-distractor">干擾選項</span></div>
+</div>
+
+<div class="vocab-card" data-type="distractor" data-batch="b2">
+  <div class="vocab-word">extremely <span class="batch-label batch-2">第2批</span></div>
+  <div class="vocab-pos">adv.</div>
+  <div class="vocab-zh">極度地</div>
+  <div class="vocab-note">extremely difficult（極度困難）。「極度地預測」語意怪異，應選 accurately（準確地）。</div>
+  <div class="tags"><span class="tag tag-distractor">干擾選项</span></div>
+</div>
+
+<div class="vocab-card" data-type="distractor" data-batch="b2">
+  <div class="vocab-word">potential <span class="batch-label batch-2">第2批</span></div>
+  <div class="vocab-pos">adj. / n.</div>
+  <div class="vocab-zh">潛在的 / 潛力</div>
+  <div class="vocab-note">potential customer（潛在客戶）。升任「管理職」應選 managerial，potential role 語意不精確。</div>
+  <div class="tags"><span class="tag tag-distractor">干擾選項</span></div>
+</div>
+
+<div class="vocab-card" data-type="distractor" data-batch="b2">
+  <div class="vocab-word">testimonial <span class="batch-label batch-2">第2批</span></div>
+  <div class="vocab-pos">n. / adj.</div>
+  <div class="vocab-zh">推薦書、表揚</div>
+  <div class="vocab-note">a testimonial letter（推薦信）。升任管理職非表揚，應選 managerial（管理的）。</div>
+  <div class="tags"><span class="tag tag-distractor">干擾選項</span></div>
+</div>
+
+<div class="vocab-card" data-type="distractor" data-batch="b2">
+  <div class="vocab-word">sequential <span class="batch-label batch-2">第2批</span></div>
+  <div class="vocab-pos">adj.</div>
+  <div class="vocab-zh">連續的、按順序的</div>
+  <div class="vocab-note">sequential steps（按順序的步驟）。管理職不用 sequential 修飾。</div>
+  <div class="tags"><span class="tag tag-distractor">干擾選項</span></div>
+</div>
+
+<div class="vocab-card" data-type="distractor" data-batch="b2">
+  <div class="vocab-word">stable <span class="batch-label batch-2">第2批</span></div>
+  <div class="vocab-pos">adj.</div>
+  <div class="vocab-zh">穩定的</div>
+  <div class="vocab-note">stable economy（穩定的經濟）。本題需「負法律責任的」，not stable for damages 語意不通。</div>
+  <div class="tags"><span class="tag tag-distractor">干擾選項</span></div>
+</div>
+
+<div class="vocab-card" data-type="distractor" data-batch="b2">
+  <div class="vocab-word">viable <span class="batch-label batch-2">第2批</span></div>
+  <div class="vocab-pos">adj.</div>
+  <div class="vocab-zh">可行的</div>
+  <div class="vocab-note">a viable solution（可行的解決方案）。not viable for damages 語意不通，應選法律用語 liable。</div>
+  <div class="tags"><span class="tag tag-distractor">干擾選項</span></div>
+</div>
+
+<div class="vocab-card" data-type="distractor" data-batch="b2">
+  <div class="vocab-word">capable <span class="batch-label batch-2">第2批</span></div>
+  <div class="vocab-pos">adj.</div>
+  <div class="vocab-zh">有能力的</div>
+  <div class="vocab-note">capable of doing（有能力做……）。not capable for damages 語法不通，liable for 才是正確搭配。</div>
+  <div class="tags"><span class="tag tag-distractor">干擾選項</span></div>
+</div>
+
+<div class="vocab-card" data-type="distractor" data-batch="b2">
+  <div class="vocab-word">willingly <span class="batch-label batch-2">第2批</span></div>
+  <div class="vocab-pos">adv.</div>
+  <div class="vocab-zh">自願地</div>
+  <div class="vocab-note">willingly volunteer（自願參加）。公司增加在當地影響力應用 markedly（明顯地），not willingly。</div>
+  <div class="tags"><span class="tag tag-distractor">干擾選項</span></div>
+</div>
+
+<div class="vocab-card" data-type="distractor" data-batch="b2">
+  <div class="vocab-word">initially <span class="batch-label batch-2">第2批</span></div>
+  <div class="vocab-pos">adv.</div>
+  <div class="vocab-zh">最初地</div>
+  <div class="vocab-note">initially planned（最初計畫）。公司影響力提升用 markedly（明顯地），initially 表時間起點不符語意。</div>
+  <div class="tags"><span class="tag tag-distractor">干擾選項</span></div>
+</div>
+
+<div class="vocab-card" data-type="distractor" data-batch="b2">
+  <div class="vocab-word">repeatedly <span class="batch-label batch-2">第2批</span></div>
+  <div class="vocab-pos">adv.</div>
+  <div class="vocab-zh">反覆地</div>
+  <div class="vocab-note">repeatedly warned（反覆警告）。影響力提升用 markedly（明顯地）更精準，repeatedly 不表程度。</div>
+  <div class="tags"><span class="tag tag-distractor">干擾選項</span></div>
+</div>
+
+<div class="vocab-card" data-type="distractor" data-batch="b2">
+  <div class="vocab-word">she <span class="batch-label batch-2">第2批</span></div>
+  <div class="vocab-pos">代名詞 主格</div>
+  <div class="vocab-zh">她（主格）</div>
+  <div class="vocab-note">主格用於主詞位置。空格後接名詞 turn，需用所有格 her，而非主格 she。</div>
+  <div class="tags"><span class="tag tag-distractor">干擾選項</span></div>
+</div>
+
+<div class="vocab-card" data-type="distractor" data-batch="b2">
+  <div class="vocab-word">hers <span class="batch-label batch-2">第2批</span></div>
+  <div class="vocab-pos">代名詞 所有格</div>
+  <div class="vocab-zh">她的（獨立使用，後無名詞）</div>
+  <div class="vocab-note">The book is hers.（後無名詞）。本題後接名詞 turn，需用 her turn，而非獨立的 hers。</div>
+  <div class="tags"><span class="tag tag-distractor">干擾選項</span></div>
+</div>
+
+<div class="vocab-card" data-type="distractor" data-batch="b2">
+  <div class="vocab-word">herself <span class="batch-label batch-2">第2批</span></div>
+  <div class="vocab-pos">反身代名詞</div>
+  <div class="vocab-zh">她自己</div>
+  <div class="vocab-note">herself 用於主詞與受詞相同時（She hurt herself.）或強調（She did it herself.）。本題不符這兩種情況。</div>
+  <div class="tags"><span class="tag tag-distractor">干擾選項</span></div>
+</div>
+
+<!-- ======= 第1批：題目答案（保留） ======= -->
+<div class="vocab-card" data-type="answer" data-batch="b1">
+  <div class="vocab-word">versatile <span class="batch-label batch-1">第1批</span></div>
+  <div class="vocab-pos">adj.</div>
+  <div class="vocab-zh">多才多藝的、多功能的</div>
+  <div class="vocab-note">a wide range of（各種各樣）是判斷線索。常搭配 team、tool、professional。</div>
+  <div class="tags"><span class="tag tag-wrong">錯題答案</span></div>
+</div>
+
+<div class="vocab-card" data-type="answer" data-batch="b1">
+  <div class="vocab-word">thorough <span class="batch-label batch-1">第1批</span></div>
+  <div class="vocab-pos">adj.</div>
+  <div class="vocab-zh">徹底的、全面的</div>
+  <div class="vocab-note">undergo a thorough inspection（接受徹底檢查）是商業常見搭配。</div>
+  <div class="tags"><span class="tag tag-wrong">錯題答案</span></div>
+</div>
+
+<div class="vocab-card" data-type="answer" data-batch="b1">
+  <div class="vocab-word">assurance <span class="batch-label batch-1">第1批</span></div>
+  <div class="vocab-pos">n.</div>
+  <div class="vocab-zh">保障、保證</div>
+  <div class="vocab-note">quality assurance（品保）是多益高頻複合名詞。</div>
+  <div class="tags"><span class="tag tag-wrong">錯題答案</span></div>
+</div>
+
+<div class="vocab-card" data-type="answer" data-batch="b1">
+  <div class="vocab-word">often <span class="batch-label batch-1">第1批</span></div>
+  <div class="vocab-pos">adv.</div>
+  <div class="vocab-zh">常常、頻繁地</div>
+  <div class="vocab-note">副詞，修飾動詞。誤選介系詞 despite，須注意詞性位置。</div>
+  <div class="tags"><span class="tag tag-wrong">錯題答案</span></div>
+</div>
+
+<div class="vocab-card" data-type="answer" data-batch="b1">
+  <div class="vocab-word">praise <span class="batch-label batch-1">第1批</span></div>
+  <div class="vocab-pos">n. / v.</div>
+  <div class="vocab-zh">讚揚、稱讚</div>
+  <div class="vocab-note">glowing praise（熱烈讚揚）是常見搭配。</div>
+  <div class="tags"><span class="tag tag-ok">答對</span></div>
+</div>
+
+<div class="vocab-card" data-type="answer" data-batch="b1">
+  <div class="vocab-word">tremendous <span class="batch-label batch-1">第1批</span></div>
+  <div class="vocab-pos">adj.</div>
+  <div class="vocab-zh">極大的、巨大的</div>
+  <div class="vocab-note">with tremendous sadness（懷著極大的悲傷）。</div>
+  <div class="tags"><span class="tag tag-ok">答對</span></div>
+</div>
+
+<div class="vocab-card" data-type="answer" data-batch="b1">
+  <div class="vocab-word">depositing <span class="batch-label batch-1">第1批</span></div>
+  <div class="vocab-pos">動名詞</div>
+  <div class="vocab-zh">存入（be responsible for + Ving）</div>
+  <div class="vocab-note">be responsible for 後接動名詞，不可接動詞原形 deposit。</div>
+  <div class="tags"><span class="tag tag-wrong">錯題答案</span></div>
+</div>
+
+<div class="vocab-card" data-type="answer" data-batch="b1">
+  <div class="vocab-word">more sustainable <span class="batch-label batch-1">第1批</span></div>
+  <div class="vocab-pos">adj. 比較級</div>
+  <div class="vocab-zh">更永續的</div>
+  <div class="vocab-note">make + 受詞 + 形容詞補語，不能接名詞 sustainability。</div>
+  <div class="tags"><span class="tag tag-wrong">錯題答案</span></div>
+</div>
+
+<!-- 第1批干擾選項（精簡版） -->
+<div class="vocab-card" data-type="distractor" data-batch="b1">
+  <div class="vocab-word">despite <span class="batch-label batch-1">第1批</span></div>
+  <div class="vocab-pos">prep.</div>
+  <div class="vocab-zh">儘管（介系詞，後接名詞）</div>
+  <div class="vocab-note">despite 後接名詞，不能修飾動詞。勿與副詞位置混用。</div>
+  <div class="tags"><span class="tag tag-distractor">干擾選項</span></div>
+</div>
+
+<div class="vocab-card" data-type="distractor" data-batch="b1">
+  <div class="vocab-word">tolerant <span class="batch-label batch-1">第1批</span></div>
+  <div class="vocab-pos">adj.</div>
+  <div class="vocab-zh">包容的、寬容的</div>
+  <div class="vocab-note">tolerant of differences，形容人對某事物的態度，不修飾 inspection。</div>
+  <div class="tags"><span class="tag tag-distractor">干擾選項</span></div>
+</div>
+
+<div class="vocab-card" data-type="distractor" data-batch="b1">
+  <div class="vocab-word">sustainability <span class="batch-label batch-1">第1批</span></div>
+  <div class="vocab-pos">n.</div>
+  <div class="vocab-zh">永續性</div>
+  <div class="vocab-note">名詞不能當 make 句型的形容詞補語，須選形容詞 more sustainable。</div>
+  <div class="tags"><span class="tag tag-distractor">干擾選項</span></div>
+</div>
+
+<div class="vocab-card" data-type="distractor" data-batch="b1">
+  <div class="vocab-word">feasible <span class="batch-label batch-1">第1批</span></div>
+  <div class="vocab-pos">adj.</div>
+  <div class="vocab-zh">可行的</div>
+  <div class="vocab-note">強調「做得到」，與 versatile（多才多藝）語感不同。</div>
+  <div class="tags"><span class="tag tag-distractor">干擾選項</span></div>
+</div>
+
+  </div><!-- end vocab-list -->
+</div>
+
+<!-- ===== GRAMMAR ===== -->
+<div id="grammar" class="hidden">
+  <div class="section-title">全部 9 個文法觀念</div>
+
+  <div class="concept-card">
+    <div class="concept-title">① 介系詞後必接名詞／動名詞</div>
+    <div class="concept-body">for / in / of 等介系詞後面只能接名詞或 Ving，不能接副詞或動詞原形。</div>
+    <div class="concept-ex">✅ takes pride <b>in creating</b>　❌ in creatively ✗<br>✅ responsible <b>for depositing</b>　❌ for deposit ✗<br>✅ except <b>for clearance items</b>　❌ instead for... ✗</div>
+    <div class="tags"><span class="tag tag-grammar">文法</span><span class="tag batch-1">第1批</span></div>
+  </div>
+
+  <div class="concept-card">
+    <div class="concept-title">② 情態助動詞後接動詞原形（不加 -s）</div>
+    <div class="concept-body">may / will / can / should / must 等情態助動詞後，動詞一律用原形，主詞是三單也不加 -s。</div>
+    <div class="concept-ex">✅ business owners may <b>face</b> penalties<br>❌ may <b>faces</b> penalties ✗<br>✅ she can <b>attend</b> the meeting</div>
+    <div class="tags"><span class="tag tag-grammar">文法</span><span class="tag batch-2">第2批</span></div>
+  </div>
+
+  <div class="concept-card">
+    <div class="concept-title">③ opportunity for 名詞 vs. opportunity to 動詞</div>
+    <div class="concept-body">後接名詞用 for，後接動詞用 to。看空格後的詞性決定。</div>
+    <div class="concept-ex">✅ opportunity <b>for</b> creativity（名詞）<br>✅ opportunity <b>to</b> learn（動詞）<br>❌ opportunity <b>with</b> creativity ✗</div>
+    <div class="tags"><span class="tag tag-grammar">文法</span><span class="tag batch-1">第1批</span></div>
+  </div>
+
+  <div class="concept-card">
+    <div class="concept-title">④ make + 受詞 + 形容詞補語（非名詞）</div>
+    <div class="concept-body">make something + 形容詞，不能接名詞。比較級形容詞也可以作補語。</div>
+    <div class="concept-ex">✅ make the process <b>more sustainable</b><br>❌ make the process <b>sustainability</b> ✗</div>
+    <div class="tags"><span class="tag tag-grammar">文法</span><span class="tag batch-1">第1批</span></div>
+  </div>
+
+  <div class="concept-card">
+    <div class="concept-title">⑤ 副詞 vs. 介系詞的位置判斷</div>
+    <div class="concept-body">動詞前的修飾語要用副詞（adv.），介系詞不能直接修飾動詞；形容詞也不能修飾動詞。</div>
+    <div class="concept-ex">✅ customers <b>often</b> experience...（副詞）<br>❌ customers <b>despite</b> experience... ✗（介系詞）<br>❌ customers <b>frequent</b> experience... ✗（形容詞）</div>
+    <div class="tags"><span class="tag tag-grammar">文法</span><span class="tag batch-1">第1批</span></div>
+  </div>
+
+  <div class="concept-card">
+    <div class="concept-title">⑥ 句子已有動詞 → 空格填名詞（複合名詞）</div>
+    <div class="concept-body">主詞＋動詞已齊全，空格夾在兩個名詞中間，通常填名詞構成複合名詞。</div>
+    <div class="concept-ex">Our quality <b>assurance</b> team conducts...<br>a free room <b>upgrade</b>（不填 upgrading 動名詞）</div>
+    <div class="tags"><span class="tag tag-grammar">文法</span><span class="tag batch-1">第1批</span><span class="tag batch-2">第2批</span></div>
+  </div>
+
+  <div class="concept-card">
+    <div class="concept-title">⑦ 所有格 her vs. 所有代名詞 hers</div>
+    <div class="concept-body">her + 名詞（所有格形容詞）；hers 單獨使用，後面不接名詞（所有代名詞）。</div>
+    <div class="concept-ex">✅ <b>her</b> turn to host（後接名詞 turn）<br>✅ The responsibility is <b>hers</b>.（後無名詞）<br>❌ <b>she</b> turn... ✗（主格不修飾名詞）</div>
+    <div class="tags"><span class="tag tag-grammar">文法</span><span class="tag batch-2">第2批</span></div>
+  </div>
+
+  <div class="concept-card">
+    <div class="concept-title">⑧ 連接副詞的語意判斷</div>
+    <div class="concept-body">連接副詞依前後語意選擇：轉折用 Nonetheless / However，因果用 Therefore，補充用 Similarly / Furthermore。</div>
+    <div class="concept-ex">前：appreciate opportunities...<br>後：decided to move on（轉折）<br>✅ <b>Nonetheless</b>, I have decided...<br>❌ <b>Therefore</b>（因果，不符）✗</div>
+    <div class="tags"><span class="tag tag-grammar">文法</span><span class="tag batch-2">第2批</span></div>
+  </div>
+
+  <div class="concept-card">
+    <div class="concept-title">⑨ unless vs. besides vs. except</div>
+    <div class="concept-body">unless = 除非（條件句）；except (for) = 除了……之外（排除）；besides = 此外（補充）。三者語意和用法截然不同。</div>
+    <div class="concept-ex">✅ won't approve <b>unless</b> a note is provided（條件）<br>✅ all items <b>except for</b> clearance ones（排除）<br>✅ <b>Besides</b> English, she speaks French.（補充）</div>
+    <div class="tags"><span class="tag tag-grammar">文法</span><span class="tag batch-2">第2批</span></div>
+  </div>
+</div>
+
+<!-- ===== MISTAKES ===== -->
+<div id="mistakes" class="hidden">
+  <div class="filter-bar">
+    <button class="filter-btn active" onclick="filterMistakes('all',this)">全部 18 題</button>
+    <button class="filter-btn" onclick="filterMistakes('b1',this)">第1批</button>
+    <button class="filter-btn" onclick="filterMistakes('b2',this)">第2批</button>
+  </div>
+  <div id="mistake-list">
+
+<!-- 第2批錯題 -->
+<div class="mistake-card" data-batch="b2">
+  <div class="mistake-num">第2批 · Q128</div>
+  <div class="badge badge-wrong">✗ 答錯</div>
+  <div class="mistake-q">Business owners who fail to file their taxes before the deadline _______ penalties.</div>
+  <div class="opts">
+    <div class="opt chosen-wrong"><span class="opt-label">A</span>faces（三單動詞）← 你選的</div>
+    <div class="opt"><span class="opt-label">B</span>be facing（原形進行式）</div>
+    <div class="opt correct"><span class="opt-label">C</span>may face（情態助動詞 + 原形）← 正解</div>
+    <div class="opt"><span class="opt-label">D</span>has faced（現在完成式三單）</div>
+  </div>
+  <div class="mistake-note"><strong>解析：</strong>句子主詞是 business owners（複數），搭配「可能面臨」的語意，應選情態助動詞 <b>may face</b>。情態助動詞後永遠接動詞原形，不加 -s。</div>
+</div>
+
+<div class="mistake-card" data-batch="b2">
+  <div class="mistake-num">第2批 · Q103</div>
+  <div class="badge badge-wrong">✗ 答錯</div>
+  <div class="mistake-q">The MTU Medical Department is looking for research _______ that meet specific criteria.</div>
+  <div class="opts">
+    <div class="opt chosen-wrong"><span class="opt-label">A</span>participate（動詞原形）← 你選的</div>
+    <div class="opt"><span class="opt-label">B</span>participates（三單）</div>
+    <div class="opt correct"><span class="opt-label">C</span>participants（名詞複數）← 正解</div>
+    <div class="opt"><span class="opt-label">D</span>participating（動名詞/分詞）</div>
+  </div>
+  <div class="mistake-note"><strong>解析：</strong>research 後接名詞，空格是名詞位置。後面關係子句 that meet（動詞）說明空格是主詞名詞，選名詞複數 participants（參與者）。</div>
+</div>
+
+<div class="mistake-card" data-batch="b2">
+  <div class="mistake-num">第2批 · Q118</div>
+  <div class="badge badge-wrong">✗ 答錯</div>
+  <div class="mistake-q">Financial statements must be prepared and submitted _______ for each subsidiary company.</div>
+  <div class="opts">
+    <div class="opt"><span class="opt-label">A</span>commonly（一般地）</div>
+    <div class="opt chosen-wrong"><span class="opt-label">B</span>verbally（口頭地）← 你選的</div>
+    <div class="opt correct"><span class="opt-label">C</span>separately（分別地）← 正解</div>
+    <div class="opt"><span class="opt-label">D</span>randomly（隨機地）</div>
+  </div>
+  <div class="mistake-note"><strong>解析：</strong>for each subsidiary company（每一間子公司），代表每間公司各自提交，語意應選「分別地」separately。verbally（口頭）與財務報表書面提交不符。</div>
+</div>
+
+<div class="mistake-card" data-batch="b2">
+  <div class="mistake-num">第2批 · Q114</div>
+  <div class="badge badge-wrong">✗ 答錯</div>
+  <div class="mistake-q">Hype Streetwear has decided to _______ its new clothing line in major cities across Asia.</div>
+  <div class="opts">
+    <div class="opt correct"><span class="opt-label">A</span>market（動詞原形）← 正解</div>
+    <div class="opt chosen-wrong"><span class="opt-label">B</span>markets（三單）← 你選的</div>
+    <div class="opt"><span class="opt-label">C</span>marketing（動名詞）</div>
+    <div class="opt"><span class="opt-label">D</span>marketed（過去式）</div>
+  </div>
+  <div class="mistake-note"><strong>解析：</strong>decided <b>to</b> ___，to 後面接動詞原形（不定詞）。market 在此用作動詞「行銷、販售」，選原形 market。</div>
+</div>
+
+<div class="mistake-card" data-batch="b2">
+  <div class="mistake-num">第2批 · Q123</div>
+  <div class="badge badge-wrong">✗ 答錯</div>
+  <div class="mistake-q">The sale includes all merchandise in the store, _______ for clearance items.</div>
+  <div class="opts">
+    <div class="opt"><span class="opt-label">A</span>without（沒有）</div>
+    <div class="opt"><span class="opt-label">B</span>rather（寧可）</div>
+    <div class="opt correct"><span class="opt-label">C</span>except（除了）← 正解</div>
+    <div class="opt chosen-wrong"><span class="opt-label">D</span>instead（而不是）← 你選的</div>
+  </div>
+  <div class="mistake-note"><strong>解析：</strong>instead 是副詞，後面不能直接接 for + 名詞。「除了清倉品之外」用介系詞 <b>except for</b> + 名詞。</div>
+</div>
+
+<div class="mistake-card" data-batch="b2">
+  <div class="mistake-num">第2批 · Q126</div>
+  <div class="badge badge-wrong">✗ 答錯</div>
+  <div class="mistake-q">Human Resources won't approve paid sick leave _______ a doctor's note is provided.</div>
+  <div class="opts">
+    <div class="opt"><span class="opt-label">A</span>further（更遠地）</div>
+    <div class="opt"><span class="opt-label">B</span>another（另一個）</div>
+    <div class="opt chosen-wrong"><span class="opt-label">C</span>besides（此外）← 你選的</div>
+    <div class="opt correct"><span class="opt-label">D</span>unless（除非）← 正解</div>
+  </div>
+  <div class="mistake-note"><strong>解析：</strong>「不核准，除非提供醫生證明」表條件，用從屬連接詞 <b>unless</b>（除非）。besides 是「此外」（補充），語意完全不同。</div>
+</div>
+
+<div class="mistake-card" data-batch="b2">
+  <div class="mistake-num">第2批 · Q117</div>
+  <div class="badge badge-wrong">✗ 答錯</div>
+  <div class="mistake-q">Wall Street investors are hoping that the _______ decline in stock prices is only temporary.</div>
+  <div class="opts">
+    <div class="opt correct"><span class="opt-label">A</span>steep（急遽的）← 正解</div>
+    <div class="opt chosen-wrong"><span class="opt-label">B</span>joint（聯合的）← 你選的</div>
+    <div class="opt"><span class="opt-label">C</span>few（少量的）</div>
+    <div class="opt"><span class="opt-label">D</span>tall（高大的）</div>
+  </div>
+  <div class="mistake-note"><strong>解析：</strong>a steep decline（急遽下跌）是商業英語常見搭配。joint 表「聯合」，用於描述合作關係，修飾 decline 語意不通。</div>
+</div>
+
+<div class="mistake-card" data-batch="b2">
+  <div class="mistake-num">第2批 · Q108</div>
+  <div class="badge badge-wrong">✗ 答錯</div>
+  <div class="mistake-q">In order to apologize for poor customer service, the hotel provided a free room _______.</div>
+  <div class="opts">
+    <div class="opt correct"><span class="opt-label">A</span>upgrade（名詞單數）← 正解</div>
+    <div class="opt"><span class="opt-label">B</span>upgrades（名詞複數）</div>
+    <div class="opt chosen-wrong"><span class="opt-label">C</span>upgrading（動名詞）← 你選的</div>
+    <div class="opt"><span class="opt-label">D</span>upgraded（過去分詞）</div>
+  </div>
+  <div class="mistake-note"><strong>解析：</strong>a free room ___，a 後需名詞單數。a free room upgrade（免費房間升等）是飯店英語常見說法。upgrading 是動名詞，不能接在冠詞 a 後。</div>
+</div>
+
+<div class="mistake-card" data-batch="b2">
+  <div class="mistake-num">第2批 · Part 6</div>
+  <div class="badge badge-wrong">✗ 答錯</div>
+  <div class="mistake-q">I have greatly appreciated the opportunities... _______, I have decided that it is time for me to move on to new challenges.</div>
+  <div class="opts">
+    <div class="opt correct"><span class="opt-label">A</span>Nonetheless（儘管如此）← 正解</div>
+    <div class="opt"><span class="opt-label">B</span>Similarly（同樣地）</div>
+    <div class="opt chosen-wrong"><span class="opt-label">C</span>Therefore（因此）← 你選的</div>
+    <div class="opt"><span class="opt-label">D</span>（其他選項）</div>
+  </div>
+  <div class="mistake-note"><strong>解析：</strong>前句說「很感謝工作機會」，後句說「決定離開」，前後語意是<b>轉折</b>，選 <b>Nonetheless</b>（儘管如此）。Therefore 表因果（因為感激，所以…），邏輯不通。</div>
+</div>
+
+<div class="mistake-card" data-batch="b2">
+  <div class="mistake-num">第2批 · Part 6（保固文）</div>
+  <div class="badge badge-wrong">✗ 答錯</div>
+  <div class="mistake-q">We guarantee the _______ of our product and offer a two-year warranty...</div>
+  <div class="opts">
+    <div class="opt"><span class="opt-label">A</span>expense（費用）</div>
+    <div class="opt"><span class="opt-label">B</span>reputation（聲譽）</div>
+    <div class="opt correct"><span class="opt-label">C</span>reliability（可靠性）← 正解</div>
+    <div class="opt"><span class="opt-label">D</span>（錯誤選項）</div>
+  </div>
+  <div class="mistake-note"><strong>解析：</strong>保固文件語境中，廠商「保證」的是產品的<b>可靠性</b>（reliability），後文提供兩年保固就是佐證。expense（費用）和 reputation（聲譽）語意不符。</div>
+</div>
+
+<div class="mistake-card" data-batch="b2">
+  <div class="mistake-num">第2批 · Q115</div>
+  <div class="badge badge-wrong">✗ 答錯</div>
+  <div class="mistake-q">The company is not _______ for any damages caused by using the product in a manner that is not intended.</div>
+  <div class="opts">
+    <div class="opt"><span class="opt-label">A</span>stable（穩定的）</div>
+    <div class="opt chosen-wrong"><span class="opt-label">B</span>viable（可行的）← 你選的</div>
+    <div class="opt"><span class="opt-label">C</span>capable（有能力的）</div>
+    <div class="opt correct"><span class="opt-label">D</span>liable（負法律責任的）← 正解</div>
+  </div>
+  <div class="mistake-note"><strong>解析：</strong>not <b>liable for</b> damages（對損害不負責任）是法律免責條款常見用語。viable（可行的）不與 for damages 搭配。</div>
+</div>
+
+<div class="mistake-card" data-batch="b2">
+  <div class="mistake-num">第2批 · Q120</div>
+  <div class="badge badge-wrong">✗ 答錯</div>
+  <div class="mistake-q">The recent opening of XB Tech's new Silicon Valley office has _______ increased the company's presence in the region.</div>
+  <div class="opts">
+    <div class="opt"><span class="opt-label">A</span>willingly（自願地）</div>
+    <div class="opt correct"><span class="opt-label">B</span>markedly（明顯地）← 正解</div>
+    <div class="opt"><span class="opt-label">C</span>initially（最初地）</div>
+    <div class="opt chosen-wrong"><span class="opt-label">D</span>repeatedly（反覆地）← 你選的</div>
+  </div>
+  <div class="mistake-note"><strong>解析：</strong>increased the company's presence（提升公司影響力），描述提升<b>程度顯著</b>，選 <b>markedly</b>（明顯地）。repeatedly（反覆地）表次數，不表程度。</div>
+</div>
+
+<div class="mistake-card" data-batch="b2">
+  <div class="mistake-num">第2批 · Q127</div>
+  <div class="badge badge-wrong">✗ 答錯</div>
+  <div class="mistake-q">Since Ms. Vidal was away last week, _______ turn to host the client dinner has been moved to this Friday.</div>
+  <div class="opts">
+    <div class="opt chosen-wrong"><span class="opt-label">A</span>she（主格）← 你選的</div>
+    <div class="opt"><span class="opt-label">B</span>hers（所有代名詞）</div>
+    <div class="opt correct"><span class="opt-label">C</span>her（所有格）← 正解</div>
+    <div class="opt"><span class="opt-label">D</span>herself（反身代名詞）</div>
+  </div>
+  <div class="mistake-note"><strong>解析：</strong>空格後有名詞 turn，需用<b>所有格形容詞</b> her（她的 turn）。she 是主格，不能修飾名詞；hers 是所有代名詞，後面不接名詞。</div>
+</div>
+
+<!-- 第1批錯題 -->
+<div class="mistake-card" data-batch="b1">
+  <div class="mistake-num">第1批</div>
+  <div class="badge badge-wrong">✗ 答錯</div>
+  <div class="mistake-q">Quintil Custom Tailoring takes great pride in _______ stunning one-of-a-kind garments...</div>
+  <div class="opts">
+    <div class="opt"><span class="opt-label">A</span>create</div>
+    <div class="opt chosen-wrong"><span class="opt-label">C</span>creatively ← 你選的</div>
+    <div class="opt correct"><span class="opt-label">D</span>creating ← 正解</div>
+  </div>
+  <div class="mistake-note"><strong>解析：</strong>take pride <b>in</b> 後接動名詞 Ving，介系詞後不可接副詞。</div>
+</div>
+
+<div class="mistake-card" data-batch="b1">
+  <div class="mistake-num">第1批</div>
+  <div class="badge badge-wrong">✗ 答錯</div>
+  <div class="mistake-q">Each product undergoes a _______ inspection to ensure it functions properly.</div>
+  <div class="opts">
+    <div class="opt correct"><span class="opt-label">B</span>thorough ← 正解</div>
+    <div class="opt chosen-wrong"><span class="opt-label">D</span>tolerant ← 你選的</div>
+  </div>
+  <div class="mistake-note"><strong>解析：</strong>undergo inspection 搭配「徹底的」thorough 最符語意。tolerant 形容人的態度，不修飾 inspection。</div>
+</div>
+
+<div class="mistake-card" data-batch="b1">
+  <div class="mistake-num">第1批</div>
+  <div class="badge badge-wrong">✗ 答錯</div>
+  <div class="mistake-q">Customers _______ experience difficulty when trying to access our aftercare services.</div>
+  <div class="opts">
+    <div class="opt chosen-wrong"><span class="opt-label">B</span>despite ← 你選的</div>
+    <div class="opt correct"><span class="opt-label">D</span>often ← 正解</div>
+  </div>
+  <div class="mistake-note"><strong>解析：</strong>動詞前需副詞，despite 是介系詞後接名詞，不能修飾動詞。</div>
+</div>
+
+<div class="mistake-card" data-batch="b1">
+  <div class="mistake-num">第1批</div>
+  <div class="badge badge-wrong">✗ 答錯</div>
+  <div class="mistake-q">The project offers an opportunity _______ creativity and exposure...</div>
+  <div class="opts">
+    <div class="opt correct"><span class="opt-label">A</span>for ← 正解</div>
+    <div class="opt chosen-wrong"><span class="opt-label">C</span>with ← 你選的</div>
+  </div>
+  <div class="mistake-note"><strong>解析：</strong>空格後接名詞，opportunity for + 名詞；若後接動詞才用 to。</div>
+</div>
+
+<div class="mistake-card" data-batch="b1">
+  <div class="mistake-num">第1批</div>
+  <div class="badge badge-wrong">✗ 答錯</div>
+  <div class="mistake-q">Our quality _______ team conducts rigorous testing...</div>
+  <div class="opts">
+    <div class="opt chosen-wrong"><span class="opt-label">A</span>will assure ← 你選的</div>
+    <div class="opt correct"><span class="opt-label">D</span>assurance ← 正解</div>
+  </div>
+  <div class="mistake-note"><strong>解析：</strong>句子已有動詞 conducts，空格夾在名詞間，應填名詞 assurance 構成複合名詞 quality assurance team。</div>
+</div>
+
+  </div><!-- end mistake-list -->
+</div>
+
+</div>
+
+<script>
+function go(tab, btn) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  ['overview','vocab','grammar','mistakes'].forEach(id => {
+    document.getElementById(id).classList.toggle('hidden', id !== tab);
+  });
+}
+
+function filterVocab(type, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const cards = document.querySelectorAll('#vocab-list .vocab-card');
+  let count = 0;
+  cards.forEach(card => {
+    const typeOk = type === 'all' || type === 'b1' || type === 'b2' ? true : card.dataset.type === type;
+    const batchOk = (type !== 'b1' && type !== 'b2') || card.dataset.batch === type;
+    const typeMatch = (type === 'b1' || type === 'b2') ? true : (type === 'all' || card.dataset.type === type);
+    const show = (type === 'all') ||
+                 (type === 'b1' && card.dataset.batch === 'b1') ||
+                 (type === 'b2' && card.dataset.batch === 'b2') ||
+                 (type === 'answer' && card.dataset.type === 'answer') ||
+                 (type === 'distractor' && card.dataset.type === 'distractor');
+    card.classList.toggle('hidden', !show);
+    if (show) count++;
+  });
+  const labels = {all:'全部',b1:'第1批',b2:'第2批',answer:'題目答案',distractor:'干擾選項'};
+  document.getElementById('vocab-count').textContent = (labels[type]||'') + ' ' + count + ' 個單字';
+}
+
+function filterMistakes(type, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('#mistake-list .mistake-card').forEach(card => {
+    const show = type === 'all' || card.dataset.batch === type;
+    card.classList.toggle('hidden', !show);
+  });
+}
+</script>
+</body>
+</html>
